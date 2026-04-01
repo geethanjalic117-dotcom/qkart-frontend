@@ -39,12 +39,14 @@ router.post("/register", (req, res) => {
       balance: 5000,
       cart: [],
       addresses: [],
-    });
-
-    console.log(`Registered user: ${req.body.username}`);
-
-    return res.status(201).json({
-      success: true,
+    }, (err, newDoc) => {
+      if (err) {
+        return handleError(res, err);
+      }
+      console.log(`Registered user: ${req.body.username}`);
+      return res.status(201).json({
+        success: true,
+      });
     });
   });
 });
